@@ -13,6 +13,7 @@ import com.fastmanager.repositorio.DetalleCompraRepositorio;
 import com.fastmanager.repositorio.LoteIngredienteRepositorio;
 import com.fastmanager.servicio.CompraServicio;
 import com.fastmanager.servicio.IngredienteServicio;
+import com.fastmanager.servicio.InventarioServicio;
 
 import lombok.RequiredArgsConstructor;
 
@@ -33,6 +34,8 @@ public class CompraServicioImpl implements CompraServicio {
         private final IngredienteServicio ingredienteServicio;
 
         private final DetalleCompraRepositorio detalleCompraRepositorio;
+
+        private final InventarioServicio inventarioServicio;
 
         @Override
         public RegistrarCompraRespuesta registrarCompra(
@@ -90,34 +93,13 @@ public class CompraServicioImpl implements CompraServicio {
                         detalleCompraRepositorio.save(
                                         detalleCompra);
 
-                        LoteIngrediente lote = new LoteIngrediente();
-
-                        lote.setIngrediente(
-                                        ingrediente);
-
-                        lote.setOrdenCompra(
-                                        ordenCompra);
-
-                        lote.setPurchaseDate(
-                                        peticion.getFecha());
-
-                        lote.setQuantity(
-                                        item.getCantidad());
-
-                        lote.setRemainingQuantity(
-                                        item.getCantidad());
-
-                        lote.setUnitCost(
-                                        detalleCompra.getCostoUnitario());
-
-                        lote.setExpirationDate(
-                                        peticion.getFechaVencimiento());
-
-                        lote.setPurchaseOrderId(
+                        inventarioServicio.agregarLote(
+                                        ingrediente,
+                                        item.getCantidad(),
+                                        detalleCompra.getCostoUnitario(),
+                                        peticion.getFecha(),
+                                        peticion.getFechaVencimiento(),
                                         ordenCompra.getNumeroOrden());
-
-                        loteIngredienteRepositorio.save(
-                                        lote);
 
                 }
 

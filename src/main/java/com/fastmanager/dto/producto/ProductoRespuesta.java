@@ -23,4 +23,6 @@ public class ProductoRespuesta {
 
     private List<DetalleRecetaRespuesta> recipe = new ArrayList<>();
 
+    private List<ExtraProductoRespuesta> extras = new ArrayList<>();
+
 }

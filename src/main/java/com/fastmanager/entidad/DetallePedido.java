@@ -1,5 +1,8 @@
 package com.fastmanager.entidad;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
@@ -29,5 +32,8 @@ public class DetallePedido extends EntidadBase {
 
     @Column(nullable = false)
     private Double subtotal;
+
+    @OneToMany(mappedBy = "detallePedido", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ExtraPedido> extras = new ArrayList<>();
 
 }

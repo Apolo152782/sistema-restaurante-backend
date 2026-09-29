@@ -42,6 +42,8 @@ public class PedidoRespuesta {
 
     private LocalDateTime paidAt;
 
+    private Boolean mantenerParaVenta;
+
     private List<DetallePedidoRespuesta> items;
 
 }

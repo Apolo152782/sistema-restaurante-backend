@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.*;
 import com.fastmanager.dto.pedido.ActualizarEstadoPedidoPeticion;
 import com.fastmanager.dto.pedido.AgregarTiempoPeticion;
 
+import com.fastmanager.dto.pedido.IngredientePedidoRespuesta;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -30,11 +32,30 @@ public class PedidoControlador {
 
     }
 
+    @GetMapping("/{id}/ingredientes")
+    public List<IngredientePedidoRespuesta> obtenerIngredientesPedido(
+            @PathVariable UUID id) {
+
+        return pedidoServicio.obtenerIngredientesPedido(id);
+
+    }
+
     @PostMapping
     public PedidoRespuesta registrarPedido(
             @RequestBody RegistrarPedidoPeticion peticion) {
 
         return pedidoServicio.registrarPedido(peticion);
+
+    }
+
+    @PutMapping("/{id}")
+    public PedidoRespuesta actualizarPedido(
+            @PathVariable UUID id,
+            @RequestBody RegistrarPedidoPeticion peticion) {
+
+        return pedidoServicio.actualizarPedido(
+                id,
+                peticion);
 
     }
 
@@ -75,5 +96,12 @@ public class PedidoControlador {
                 id,
                 peticion);
 
+    }
+
+    @PutMapping("/{id}/cancelar-mantener-venta")
+    public PedidoRespuesta cancelarManteniendoParaVenta(
+            @PathVariable UUID id) {
+
+        return pedidoServicio.cancelarManteniendoParaVenta(id);
     }
 }

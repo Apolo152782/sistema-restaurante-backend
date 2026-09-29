@@ -20,4 +20,6 @@ public class RegistrarProductoPeticion {
 
     private List<DetalleRecetaPeticion> recipe = new ArrayList<>();
 
+    private List<ExtraProductoPeticion> extras = new ArrayList<>();
+
 }

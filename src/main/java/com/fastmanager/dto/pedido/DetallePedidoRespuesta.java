@@ -3,6 +3,8 @@ package com.fastmanager.dto.pedido;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -19,4 +21,5 @@ public class DetallePedidoRespuesta {
 
     private Double subtotal;
 
+    private List<ExtraPedidoRespuesta> extras = new ArrayList<>();
 }

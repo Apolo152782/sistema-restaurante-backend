@@ -1,6 +1,7 @@
 package com.fastmanager.controlador;
 
-import com.fastmanager.entidad.Producto;
+import com.fastmanager.dto.producto.ProductoRespuesta;
+import com.fastmanager.dto.producto.RegistrarProductoPeticion;
 import com.fastmanager.servicio.ProductoServicio;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -17,40 +18,32 @@ public class ProductoControlador {
     private final ProductoServicio productoServicio;
 
     @GetMapping
-    public List<Producto> listar() {
-
+    public List<ProductoRespuesta> listar() {
         return productoServicio.listar();
-
     }
 
     @GetMapping("/{id}")
-    public Producto obtenerPorId(@PathVariable UUID id) {
-
+    public ProductoRespuesta obtenerPorId(@PathVariable UUID id) {
         return productoServicio.obtenerPorId(id);
-
     }
 
     @PostMapping
-    public Producto guardar(@RequestBody Producto producto) {
+    public ProductoRespuesta guardar(
+            @RequestBody RegistrarProductoPeticion peticion) {
 
-        return productoServicio.guardar(producto);
-
+        return productoServicio.guardar(peticion);
     }
 
     @PutMapping("/{id}")
-    public Producto actualizar(
+    public ProductoRespuesta actualizar(
             @PathVariable UUID id,
-            @RequestBody Producto producto) {
+            @RequestBody RegistrarProductoPeticion peticion) {
 
-        return productoServicio.actualizar(id, producto);
-
+        return productoServicio.actualizar(id, peticion);
     }
 
     @DeleteMapping("/{id}")
     public void eliminar(@PathVariable UUID id) {
-
         productoServicio.eliminar(id);
-
     }
-
 }

@@ -23,6 +23,9 @@ public class Pedido extends EntidadBase {
     @Column(nullable = false, length = 20)
     private String status;
 
+    @Column(nullable = false)
+    private Boolean mantenerParaVenta = false;
+
     @Column(length = 120)
     private String customerName;
 
@@ -56,5 +59,8 @@ public class Pedido extends EntidadBase {
 
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetallePedido> items = new ArrayList<>();
+
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ConsumoPedido> consumos = new ArrayList<>();
 
 }

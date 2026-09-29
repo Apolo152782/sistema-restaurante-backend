@@ -33,8 +33,12 @@ public class Producto extends EntidadBase {
 
     @Column(nullable = false)
     private Boolean active;
+
     @OneToMany(mappedBy = "producto", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<DetalleReceta> recipe = new ArrayList<>();
+    private List<DetalleReceta> detallesReceta = new ArrayList<>();
+
+    @OneToMany(mappedBy = "producto", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ExtraProducto> extrasProducto = new ArrayList<>();
 
     @Transient
     private List<Object> extras = new ArrayList<>();

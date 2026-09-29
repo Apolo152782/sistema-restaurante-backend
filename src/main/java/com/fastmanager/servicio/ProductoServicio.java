@@ -1,19 +1,22 @@
 package com.fastmanager.servicio;
 
-import com.fastmanager.entidad.Producto;
+import com.fastmanager.dto.producto.ProductoRespuesta;
+import com.fastmanager.dto.producto.RegistrarProductoPeticion;
 
 import java.util.List;
 import java.util.UUID;
 
 public interface ProductoServicio {
 
-    List<Producto> listar();
+    List<ProductoRespuesta> listar();
 
-    Producto obtenerPorId(UUID id);
+    ProductoRespuesta obtenerPorId(UUID id);
 
-    Producto guardar(Producto producto);
+    ProductoRespuesta guardar(RegistrarProductoPeticion peticion);
 
-    Producto actualizar(UUID id, Producto producto);
+    ProductoRespuesta actualizar(
+            UUID id,
+            RegistrarProductoPeticion peticion);
 
     void eliminar(UUID id);
 

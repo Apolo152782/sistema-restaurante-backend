@@ -8,9 +8,15 @@ import com.fastmanager.dto.pedido.RegistrarPedidoPeticion;
 import java.util.List;
 import java.util.UUID;
 
+import com.fastmanager.dto.pedido.IngredientePedidoRespuesta;
+
 public interface PedidoServicio {
 
         PedidoRespuesta registrarPedido(
+                        RegistrarPedidoPeticion peticion);
+
+        PedidoRespuesta actualizarPedido(
+                        UUID id,
                         RegistrarPedidoPeticion peticion);
 
         List<PedidoRespuesta> listarPedidos();
@@ -28,4 +34,9 @@ public interface PedidoServicio {
         PedidoRespuesta agregarTiempo(
                         UUID id,
                         AgregarTiempoPeticion peticion);
+
+        PedidoRespuesta cancelarManteniendoParaVenta(
+                        UUID id);
+
+        List<IngredientePedidoRespuesta> obtenerIngredientesPedido(UUID id);
 }
